@@ -46,7 +46,7 @@ const versions = new Set(manifests.map(([, m]) => m.version));
 if (versions.size !== 1) problems.push(`the manifests' versions differ: ${[...versions].join(", ")}`);
 for (const [path, manifest] of manifests) {
 	if (manifest.name !== "hangar") problems.push(`${path}: named ${manifest.name}`);
-	for (const ref of [manifest.skills, manifest.mcpServers, manifest.logo, manifest.interface?.logo, manifest.interface?.composerIcon].flat()) {
+	for (const ref of [manifest.skills, manifest.mcpServers, manifest.icon, manifest.logo, manifest.interface?.logo, manifest.interface?.composerIcon].flat()) {
 		if (typeof ref === "string") exists(PLUGIN, ref, path);
 	}
 }

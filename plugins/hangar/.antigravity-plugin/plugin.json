@@ -1,7 +1,7 @@
 {
 	"name": "hangar",
 	"displayName": "Hangar",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Deploy, configure, observe and fix apps, databases and CI runners on Hangar from Antigravity with Hangar's skills and hosted MCP server.",
 	"logo": "assets/logo.svg",
 	"suggestedPrompts": [
