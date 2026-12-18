@@ -1,6 +1,6 @@
 # Hangar
 
-Connects your coding agent to [Hangar](https://tryhangar.io), a cloud platform for apps. The plugin sets up Hangar's hosted MCP server (`https://api.tryhangar.io/mcp`) and adds one skill per task: deploying a repository for the first time, fixing a failed deploy, finding why a running service misbehaves, variables and secrets, custom domains, databases and volumes, and CI runners. Each skill points to the guide the MCP server keeps for that task.
+Connects your coding agent to [Hangar](https://tryhangar.io), a cloud platform for apps. The plugin sets up Hangar's hosted MCP server (`https://mcp.tryhangar.io`) and adds one skill per task: deploying a repository for the first time, fixing a failed deploy, finding why a running service misbehaves, variables and secrets, custom domains, databases and volumes, and CI runners. Each skill points to the guide the MCP server keeps for that task.
 
 ## Install
 

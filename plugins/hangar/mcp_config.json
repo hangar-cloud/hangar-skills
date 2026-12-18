@@ -1,7 +1,7 @@
 {
 	"mcpServers": {
 		"hangar": {
-			"serverUrl": "https://api.tryhangar.io/mcp"
+			"serverUrl": "https://mcp.tryhangar.io"
 		}
 	}
 }

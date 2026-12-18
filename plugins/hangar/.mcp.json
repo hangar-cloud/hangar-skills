@@ -2,7 +2,7 @@
 	"mcpServers": {
 		"hangar": {
 			"type": "http",
-			"url": "https://api.tryhangar.io/mcp"
+			"url": "https://mcp.tryhangar.io"
 		}
 	}
 }
