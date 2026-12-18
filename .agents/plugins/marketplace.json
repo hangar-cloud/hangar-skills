@@ -1,0 +1,20 @@
+{
+	"name": "hangar-skills",
+	"interface": {
+		"displayName": "Hangar"
+	},
+	"plugins": [
+		{
+			"name": "hangar",
+			"source": {
+				"source": "local",
+				"path": "./plugins/hangar"
+			},
+			"policy": {
+				"installation": "AVAILABLE",
+				"authentication": "ON_INSTALL"
+			},
+			"category": "Developer Tools"
+		}
+	]
+}

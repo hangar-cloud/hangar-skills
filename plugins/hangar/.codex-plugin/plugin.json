@@ -1,0 +1,47 @@
+{
+	"name": "hangar",
+	"version": "0.1.0",
+	"homepage": "https://tryhangar.io/agents",
+	"repository": "https://github.com/hangar-cloud/hangar-skills",
+	"license": "MIT",
+	"description": "Deploy, configure, observe and fix apps on Hangar from Codex with Hangar's skills and hosted MCP server.",
+	"author": {
+		"name": "Hangar",
+		"url": "https://tryhangar.io"
+	},
+	"keywords": [
+		"hangar",
+		"deployment",
+		"hosting",
+		"paas",
+		"databases",
+		"ci",
+		"mcp",
+		"agent-skills"
+	],
+	"skills": "./skills/",
+	"mcpServers": "./.mcp.json",
+	"interface": {
+		"displayName": "Hangar",
+		"shortDescription": "Deploy, observe and fix apps on Hangar.",
+		"longDescription": "Hangar's hosted MCP server and agent skills for deploying, configuring, observing and fixing apps, databases and CI runners on Hangar from Codex. Deploy from a repository, fix a failed deploy, find why a running service misbehaves, change variables, domains, databases and volumes, and find why a CI job failed.",
+		"developerName": "Hangar",
+		"category": "Developer Tools",
+		"capabilities": [
+			"Interactive",
+			"Write"
+		],
+		"websiteURL": "https://tryhangar.io",
+		"privacyPolicyURL": "https://tryhangar.io/privacy",
+		"termsOfServiceURL": "https://tryhangar.io/terms",
+		"defaultPrompt": [
+			"Deploy this repository to Hangar.",
+			"Why did my last Hangar deploy fail?",
+			"Why did my CI job on Hangar fail?"
+		],
+		"brandColor": "#FF6A1A",
+		"composerIcon": "./assets/logo.svg",
+		"logo": "./assets/logo.svg",
+		"screenshots": []
+	}
+}

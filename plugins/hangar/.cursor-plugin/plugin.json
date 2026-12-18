@@ -1,0 +1,33 @@
+{
+	"name": "hangar",
+	"displayName": "Hangar",
+	"description": "Hangar's hosted MCP server and agent skills for deploying, configuring, observing and fixing apps, databases and CI runners on Hangar from Cursor. Deploy from a repository, fix a failed deploy, find why a running service misbehaves, change variables, domains, databases and volumes, and find why a CI job failed.",
+	"version": "0.1.0",
+	"author": {
+		"name": "Hangar",
+		"url": "https://tryhangar.io"
+	},
+	"publisher": "Hangar",
+	"homepage": "https://tryhangar.io/agents",
+	"repository": "https://github.com/hangar-cloud/hangar-skills",
+	"license": "MIT",
+	"keywords": [
+		"hangar",
+		"deployment",
+		"hosting",
+		"paas",
+		"databases",
+		"ci",
+		"mcp",
+		"agent-skills"
+	],
+	"category": "Deployment",
+	"tags": [
+		"mcp",
+		"skills",
+		"hangar"
+	],
+	"logo": "./assets/logo.svg",
+	"skills": "./skills/",
+	"mcpServers": "./.cursor-plugin/mcp.json"
+}
