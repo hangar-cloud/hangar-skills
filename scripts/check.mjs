@@ -8,7 +8,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const MCP = "https://api.tryhangar.io/mcp";
+const MCP = "https://mcp.tryhangar.io";
 const PLUGIN = "plugins/hangar";
 const problems = [];
 const json = (path) => {
