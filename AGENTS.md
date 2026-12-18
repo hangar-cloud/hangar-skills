@@ -1,6 +1,6 @@
 # Agentes — hangar-skills
 
-Plugins públicos do Hangar para agentes de código (Claude Code, Codex, Cursor, Antigravity e Grok): o MCP do cliente (`https://api.tryhangar.io/mcp`) e uma skill por guia do MCP. O repositório é o marketplace de cada agente (`.claude-plugin/`, `.cursor-plugin/` e `.agents/plugins/`); o plugin fica em `plugins/hangar/`, com um manifesto por agente.
+Plugins públicos do Hangar para agentes de código (Claude Code, Codex, Cursor, Antigravity e Grok): o MCP do cliente (`https://mcp.tryhangar.io`) e uma skill por guia do MCP. O repositório é o marketplace de cada agente (`.claude-plugin/`, `.cursor-plugin/` e `.agents/plugins/`); o plugin fica em `plugins/hangar/`, com um manifesto por agente.
 
 - **It's a Plan:** projeto `PLAT`, label `hangar-skills` · [Repositórios](https://plan.bytewave.technology/engenharia/PLAT/docs/212) · [API, CLI e MCP](https://plan.bytewave.technology/engenharia/PLAT/docs/247)
 - **Regras globais (PR, CI, docs):** leia `../AGENTS.md` (workspace local) ou [Como uma mudança entra](https://plan.bytewave.technology/engenharia/PLAT/docs/225) e [Como escrevemos](https://plan.bytewave.technology/engenharia/PLAT/docs/226).

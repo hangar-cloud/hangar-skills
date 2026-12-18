@@ -2,7 +2,7 @@
 
 Agent skills and plugins for [Hangar](https://tryhangar.io), for Claude Code, OpenAI Codex, Cursor and Google Antigravity. Each plugin brings:
 
-- **Hangar's hosted MCP server** at `https://api.tryhangar.io/mcp`: the agent deploys, follows builds, reads logs and metrics, changes variables, domains, databases and volumes, finds why a CI job failed and rolls back, with your role and nothing more. You sign in with your browser and pick the workspace it acts in.
+- **Hangar's hosted MCP server** at `https://mcp.tryhangar.io`: the agent deploys, follows builds, reads logs and metrics, changes variables, domains, databases and volumes, finds why a CI job failed and rolls back, with your role and nothing more. You sign in with your browser and pick the workspace it acts in.
 - **Skills**, one per task, that the agent loads when the task asks for them. Each points to the guide the MCP server keeps for that task, so the steps stay in step with the API.
 
 | Skill | When |
@@ -67,7 +67,7 @@ Then run `/mcp`, pick the `hangar` server and authenticate. To share it with you
 
 ### Any other agent
 
-Add the MCP server `https://api.tryhangar.io/mcp` (Streamable HTTP, OAuth) and copy the skills from [`plugins/hangar/skills`](plugins/hangar/skills) where your agent reads skills. The full setup, for any agent, is at [tryhangar.io/agents](https://tryhangar.io/agents).
+Add the MCP server `https://mcp.tryhangar.io` (Streamable HTTP, OAuth) and copy the skills from [`plugins/hangar/skills`](plugins/hangar/skills) where your agent reads skills. The full setup, for any agent, is at [tryhangar.io/agents](https://tryhangar.io/agents).
 
 ## Without a browser
 
@@ -75,7 +75,7 @@ On a CI runner or a remote machine, create a token in the Hangar console, scoped
 
 ## Code mode
 
-For an agent that would rather write a short script than call one tool at a time, the server has a code mode at `https://api.tryhangar.io/mcp?mode=code`, with `search` and `execute`. See [the MCP docs](https://tryhangar.io/docs/mcp).
+For an agent that would rather write a short script than call one tool at a time, the server has a code mode at `https://mcp.tryhangar.io/?mode=code`, with `search` and `execute`. See [the MCP docs](https://tryhangar.io/docs/mcp).
 
 ## How it is safe
 
