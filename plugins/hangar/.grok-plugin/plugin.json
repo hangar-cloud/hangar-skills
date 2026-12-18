@@ -1,0 +1,23 @@
+{
+	"name": "hangar",
+	"version": "0.1.0",
+	"homepage": "https://tryhangar.io/agents",
+	"repository": "https://github.com/hangar-cloud/hangar-skills",
+	"license": "MIT",
+	"description": "Hangar's hosted MCP server and agent skills for deploying, configuring, observing and fixing apps, databases and CI runners on Hangar from Grok. Deploy from a repository, fix a failed deploy, find why a running service misbehaves, change variables, domains, databases and volumes, and find why a CI job failed.",
+	"author": {
+		"name": "Hangar",
+		"url": "https://tryhangar.io"
+	},
+	"mcpServers": "./.grok-plugin/mcp.json",
+	"keywords": [
+		"hangar",
+		"deployment",
+		"hosting",
+		"paas",
+		"databases",
+		"ci",
+		"mcp",
+		"agent-skills"
+	]
+}

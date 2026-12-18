@@ -1,0 +1,23 @@
+{
+	"name": "hangar",
+	"version": "0.1.0",
+	"homepage": "https://tryhangar.io/agents",
+	"repository": "https://github.com/hangar-cloud/hangar-skills",
+	"license": "MIT",
+	"privacyPolicyUrl": "https://tryhangar.io/privacy",
+	"description": "Hangar's hosted MCP server and agent skills for deploying, configuring, observing and fixing apps, databases and CI runners on Hangar from Claude Code. Deploy from a repository, fix a failed deploy, find why a running service misbehaves, change variables, domains, databases and volumes, and find why a CI job failed.",
+	"author": {
+		"name": "Hangar",
+		"url": "https://tryhangar.io"
+	},
+	"keywords": [
+		"hangar",
+		"deployment",
+		"hosting",
+		"paas",
+		"databases",
+		"ci",
+		"mcp",
+		"agent-skills"
+	]
+}

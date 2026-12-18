@@ -1,0 +1,34 @@
+{
+	"name": "hangar",
+	"displayName": "Hangar",
+	"version": "0.1.0",
+	"description": "Deploy, configure, observe and fix apps, databases and CI runners on Hangar from Antigravity with Hangar's skills and hosted MCP server.",
+	"logo": "assets/logo.svg",
+	"suggestedPrompts": [
+		"Deploy this repository to Hangar",
+		"Why did my last Hangar deploy fail?",
+		"Why did my CI job on Hangar fail?"
+	],
+	"category": "Cloud",
+	"keywords": [
+		"hangar",
+		"deployment",
+		"hosting",
+		"paas",
+		"databases",
+		"ci",
+		"mcp",
+		"agent-skills"
+	],
+	"author": {
+		"name": "Hangar",
+		"url": "https://tryhangar.io"
+	},
+	"homepage": "https://tryhangar.io/agents",
+	"repository": "https://github.com/hangar-cloud/hangar-skills",
+	"license": "MIT",
+	"skills": [
+		"./skills"
+	],
+	"mcpServers": "./mcp_config.json"
+}

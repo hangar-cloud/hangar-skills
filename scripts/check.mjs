@@ -1,0 +1,85 @@
+/**
+ * The marketplaces and the plugin hold together: every JSON file parses,
+ * each agent's marketplace lists the plugin, its manifests share one name
+ * and one version, every path they name exists, every MCP config is the
+ * customer's MCP, and each skill is named after its folder and points to
+ * the MCP guide of the same name.
+ */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const MCP = "https://api.tryhangar.io/mcp";
+const PLUGIN = "plugins/hangar";
+const problems = [];
+const json = (path) => {
+	try {
+		return JSON.parse(readFileSync(path, "utf8"));
+	} catch (error) {
+		problems.push(`${path}: ${error.message}`);
+		return {};
+	}
+};
+const exists = (from, path, what) => {
+	if (!existsSync(join(from, path))) problems.push(`${what}: ${path} is missing`);
+};
+
+// Each agent's marketplace lists the plugin.
+const listed = {
+	".claude-plugin/marketplace.json": (p) => p.source,
+	".cursor-plugin/marketplace.json": (p) => p.source,
+	".agents/plugins/marketplace.json": (p) => p.source?.path,
+};
+for (const [path, sourceOf] of Object.entries(listed)) {
+	const entries = json(path).plugins ?? [];
+	const entry = entries.find((p) => p.name === "hangar");
+	if (!entry) problems.push(`${path}: does not list hangar`);
+	else if (join(sourceOf(entry) ?? "") !== join(PLUGIN)) {
+		problems.push(`${path}: hangar's source is not ${PLUGIN}`);
+	}
+}
+
+// Its manifests: one name, one version, and the paths they name.
+const manifests = [".claude-plugin", ".codex-plugin", ".cursor-plugin", ".antigravity-plugin", ".grok-plugin"].map(
+	(dir) => [`${PLUGIN}/${dir}/plugin.json`, json(`${PLUGIN}/${dir}/plugin.json`)],
+);
+const versions = new Set(manifests.map(([, m]) => m.version));
+if (versions.size !== 1) problems.push(`the manifests' versions differ: ${[...versions].join(", ")}`);
+for (const [path, manifest] of manifests) {
+	if (manifest.name !== "hangar") problems.push(`${path}: named ${manifest.name}`);
+	for (const ref of [manifest.skills, manifest.mcpServers, manifest.logo, manifest.interface?.logo, manifest.interface?.composerIcon].flat()) {
+		if (typeof ref === "string") exists(PLUGIN, ref, path);
+	}
+}
+
+// Every MCP config is the customer's MCP.
+for (const path of [".mcp.json", ".cursor-plugin/mcp.json", ".grok-plugin/mcp.json", "mcp_config.json"]) {
+	const server = json(`${PLUGIN}/${path}`).mcpServers?.hangar;
+	if ((server?.url ?? server?.serverUrl) !== MCP) problems.push(`${PLUGIN}/${path}: hangar is not ${MCP}`);
+}
+
+// Each skill points to its guide.
+const skills = `${PLUGIN}/skills`;
+for (const name of readdirSync(skills)) {
+	const path = join(skills, name, "SKILL.md");
+	if (!existsSync(path)) {
+		problems.push(`${skills}/${name}: no SKILL.md`);
+		continue;
+	}
+	const text = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
+	const front = /^---\n([\s\S]*?)\n---\n/.exec(text)?.[1] ?? "";
+	const field = (key) => new RegExp(`^${key}: (.+)$`, "m").exec(front)?.[1];
+	if (field("name") !== name) problems.push(`${path}: name is not ${name}`);
+	const description = field("description") ?? "";
+	if (description.length < 40 || description.length > 1024) {
+		problems.push(`${path}: description of ${description.length} characters`);
+	}
+	if (!text.includes(`{ "name": "${name}" }`) || !text.includes(`hangar://guides/${name}`)) {
+		problems.push(`${path}: does not point to the ${name} guide`);
+	}
+}
+
+if (problems.length) {
+	console.error(problems.join("\n"));
+	process.exit(1);
+}
+console.log("plugin ok");

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+	"name": "hangar-skills",
+	"description": "Hangar's hosted MCP server and agent skills for deploying, configuring, observing and fixing apps, databases and CI runners on Hangar from Claude Code. Deploy from a repository, fix a failed deploy, find why a running service misbehaves, change variables, domains, databases and volumes, and find why a CI job failed.",
+	"owner": {
+		"name": "Hangar",
+		"url": "https://tryhangar.io"
+	},
+	"plugins": [
+		{
+			"name": "hangar",
+			"description": "Hangar's hosted MCP server and agent skills for deploying, configuring, observing and fixing apps, databases and CI runners on Hangar from Claude Code. Deploy from a repository, fix a failed deploy, find why a running service misbehaves, change variables, domains, databases and volumes, and find why a CI job failed.",
+			"author": {
+				"name": "Hangar"
+			},
+			"source": "./plugins/hangar",
+			"category": "deployment",
+			"homepage": "https://tryhangar.io/agents"
+		}
+	]
+}
