@@ -2,8 +2,8 @@
  * The marketplaces and the plugin hold together: every JSON file parses,
  * each agent's marketplace lists the plugin, its manifests share one name
  * and one version, every path they name exists, every MCP config is the
- * customer's MCP, and each skill is named after its folder and points to
- * the MCP guide of the same name.
+ * customer's MCP, and each skill is named after its folder and carries
+ * its own steps.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -76,9 +76,11 @@ for (const name of readdirSync(skills)) {
 	if (description.length < 40 || description.length > 1024) {
 		problems.push(`${path}: description of ${description.length} characters`);
 	}
-	if (!text.includes(`{ "name": "${name}" }`) || !text.includes(`hangar://guides/${name}`)) {
-		problems.push(`${path}: does not point to the ${name} guide`);
-	}
+	// The steps live in the skill: Anthropic's directory refuses a plugin
+	// whose instructions are fetched from a server.
+	const body = text.slice(text.indexOf("\n---\n", 4) + 5);
+	if (!/^# .+/m.test(body) || body.length < 400) problems.push(`${path}: has no steps of its own`);
+	if (/\bguide\b|hangar:\/\/guides/i.test(body)) problems.push(`${path}: sends the agent to a guide on the server`);
 }
 
 if (problems.length) {
