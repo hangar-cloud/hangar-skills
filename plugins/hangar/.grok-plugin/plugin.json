@@ -1,6 +1,6 @@
 {
 	"name": "hangar",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"homepage": "https://tryhangar.io/agents",
 	"repository": "https://github.com/hangar-cloud/hangar-skills",
 	"license": "MIT",

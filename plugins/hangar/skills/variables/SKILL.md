@@ -1,6 +1,6 @@
 ---
 name: variables
-description: Set or change a Hangar service's or environment's variables and secrets, shared groups and references, and know when they reach what runs. Use for environment variables, secrets and configuration.
+description: "Set or change a Hangar service's or environment's variables and secrets, shared groups and references, and know when they reach what runs. Use for environment variables, secrets and configuration."
 ---
 
 # Change variables and secrets

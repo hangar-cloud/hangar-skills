@@ -1,6 +1,6 @@
 ---
 name: deploy-from-scratch
-description: Deploy a GitHub repository to Hangar for the first time: the GitHub connection, the project, the service, its variables and its first deploy. Use when nothing on Hangar deploys from this repository yet.
+description: "Deploy a GitHub repository to Hangar for the first time: the GitHub connection, the project, the service, its variables and its first deploy. Use when nothing on Hangar deploys from this repository yet."
 ---
 
 # Deploy a repository for the first time

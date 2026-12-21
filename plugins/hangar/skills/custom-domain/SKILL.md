@@ -1,6 +1,6 @@
 ---
 name: custom-domain
-description: Add a custom domain to a Hangar web service, give the person its DNS records and get its certificate. Use for domains, DNS and HTTPS.
+description: "Add a custom domain to a Hangar web service, give the person its DNS records and get its certificate. Use for domains, DNS and HTTPS."
 ---
 
 # Put a service on your own domain

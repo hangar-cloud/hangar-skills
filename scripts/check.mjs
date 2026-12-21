@@ -69,7 +69,10 @@ for (const name of readdirSync(skills)) {
 	const front = /^---\n([\s\S]*?)\n---\n/.exec(text)?.[1] ?? "";
 	const field = (key) => new RegExp(`^${key}: (.+)$`, "m").exec(front)?.[1];
 	if (field("name") !== name) problems.push(`${path}: name is not ${name}`);
-	const description = field("description") ?? "";
+	// Quoted, so a ": " or a "#" in it is never read as YAML (the directory warns).
+	const quoted = field("description") ?? "";
+	if (!/^"[^"\\]*"$/.test(quoted)) problems.push(`${path}: description is not in double quotes`);
+	const description = quoted.replace(/^"|"$/g, "");
 	if (description.length < 40 || description.length > 1024) {
 		problems.push(`${path}: description of ${description.length} characters`);
 	}

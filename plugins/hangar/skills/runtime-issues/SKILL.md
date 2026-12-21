@@ -1,6 +1,6 @@
 ---
 name: runtime-issues
-description: Investigate a running Hangar service that errors, crashes, is slow or runs out of memory, from its events, logs, requests and metrics. Use for production incidents and 5xx errors.
+description: "Investigate a running Hangar service that errors, crashes, is slow or runs out of memory, from its events, logs, requests and metrics. Use for production incidents and 5xx errors."
 ---
 
 # Find out why a running service misbehaves

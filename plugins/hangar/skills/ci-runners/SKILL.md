@@ -1,6 +1,6 @@
 ---
 name: ci-runners
-description: Run GitHub Actions jobs on Hangar's CI runners, find why a job failed and where the time goes. Use for runs-on hangar-* labels, CI profiles, failed jobs and the CI cache.
+description: "Run GitHub Actions jobs on Hangar's CI runners, find why a job failed and where the time goes. Use for runs-on hangar-* labels, CI profiles, failed jobs and the CI cache."
 ---
 
 # Run GitHub Actions jobs on Hangar and fix the ones that fail
