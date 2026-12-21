@@ -5,7 +5,7 @@ description: "Run GitHub Actions jobs on Hangar's CI runners, find why a job fai
 
 # Run GitHub Actions jobs on Hangar and fix the ones that fail
 
-- A workflow job runs on Hangar when its `runs-on` asks for a `hangar-*` label. `listCiLabels` lists what it may ask for; `listCiInstallations` says whether CI is on for each GitHub installation, and why not.
+- A workflow job runs on Hangar when its `runs-on` asks for a `hangar-*` label. `listCiLabels` lists what it may ask for; `listCiInstallations` says whether CI is on for each GitHub account connected to Hangar, and why not.
 - A profile sets a label's size, image, cache and timeout: `createCiProfile` with a `name` makes the label `hangar-<name>`; `updateCiProfile` changes it.
 
 Why a job failed:
@@ -18,4 +18,4 @@ Where the time goes: `getCiInsights` groups the last 30 days' jobs by `groupBy` 
 
 The tools named here are those of the `hangar` MCP server. Every change takes `dryRun`: try it first when the person has not asked for the change itself. An error carries a `code` and a `fix` that says what to do next.
 
-If the `hangar` server is not connected, or answers that it needs authentication, ask the person to sign in to it: in Claude Code, `/mcp` and the `hangar` server; in Codex, `codex mcp login hangar`; Cursor and Antigravity ask when the plugin is added. Their browser opens Hangar, where they choose the workspace you act in.
+If the `hangar` server is not connected, or answers that it needs authentication, ask the person to connect it in their agent and sign in: their browser opens Hangar, where they choose the workspace you act in.

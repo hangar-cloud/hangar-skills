@@ -83,6 +83,31 @@ for (const name of readdirSync(skills)) {
 	if (/\bguide\b|hangar:\/\/guides/i.test(body)) problems.push(`${path}: sends the agent to a guide on the server`);
 }
 
+// Codex gets the server inline: Anthropic's directory refuses a plugin
+// whose text names a settings file such as the root MCP config (v0.2.3).
+const codex = json(`${PLUGIN}/.codex-plugin/plugin.json`).mcpServers;
+if (typeof codex !== "object" || codex?.hangar?.url !== MCP) {
+	problems.push(`${PLUGIN}/.codex-plugin/plugin.json: mcpServers is not hangar at ${MCP}, inline`);
+}
+
+// What the directory's check refuses in a plugin's text: install steps,
+// shell commands, variables, settings file names, agent options.
+const refused = [
+	[/\$\{|\$[A-Z_]{2,}/, "a variable"],
+	[/\.mcp\.json|mcp_config|settings\.json|CLAUDE\.md|AGENTS\.md/i, "a settings or agent file"],
+	[/`\/[a-z-]+|codex mcp|claude plugin|--[a-z]/i, "an agent command or option"],
+	[/\b(npm|npx|pnpm|yarn|pip|brew|curl|wget)\b|```(sh|bash|text)|"sh", "-c"/, "a shell or package manager command"],
+	[/\binstall (it|hangar|the plugin)\b|\/plugin install/i, "an install step"],
+	[/&#\d+;|window\.(top|parent|location)/, "a character code or address"],
+];
+const texts = [`${PLUGIN}/README.md`, ...readdirSync(skills).map((name) => join(skills, name, "SKILL.md"))];
+for (const path of texts.filter((p) => existsSync(p))) {
+	const text = readFileSync(path, "utf8");
+	for (const [pattern, what] of refused) {
+		if (pattern.test(text)) problems.push(`${path}: has ${what} (${pattern.exec(text)[0]})`);
+	}
+}
+
 if (problems.length) {
 	console.error(problems.join("\n"));
 	process.exit(1);

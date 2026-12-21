@@ -1,6 +1,6 @@
 {
 	"name": "hangar",
-	"version": "0.2.3",
+	"version": "0.2.4",
 	"homepage": "https://tryhangar.io/agents",
 	"repository": "https://github.com/hangar-cloud/hangar-skills",
 	"license": "MIT",
@@ -20,7 +20,12 @@
 		"agent-skills"
 	],
 	"skills": "./skills/",
-	"mcpServers": "./.mcp.json",
+	"mcpServers": {
+		"hangar": {
+			"type": "http",
+			"url": "https://mcp.tryhangar.io"
+		}
+	},
 	"interface": {
 		"displayName": "Hangar",
 		"shortDescription": "Deploy, observe and fix apps on Hangar.",
