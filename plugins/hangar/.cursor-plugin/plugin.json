@@ -1,8 +1,8 @@
 {
 	"name": "hangar",
 	"displayName": "Hangar",
-	"description": "Hangar's hosted MCP server and agent skills for deploying, configuring, observing and fixing apps, databases and CI runners on Hangar from Cursor. Deploy from a repository, fix a failed deploy, find why a running service misbehaves, change variables, domains, databases and volumes, and find why a CI job failed.",
-	"version": "0.2.5",
+	"description": "Hangar's hosted MCP server and agent skills for deploying, configuring, observing and fixing apps, databases, CI runners and AI sandboxes on Hangar from Cursor. Deploy from a repository, fix a failed deploy, find why a running service misbehaves, change variables, domains, databases and volumes, find why a CI job failed, and run an AI agent's commands in a sandbox.",
+	"version": "0.3.0",
 	"author": {
 		"name": "Hangar",
 		"url": "https://tryhangar.io"

@@ -1,6 +1,6 @@
 {
 	"name": "hangar",
-	"version": "0.2.5",
+	"version": "0.3.0",
 	"homepage": "https://tryhangar.io/agents",
 	"repository": "https://github.com/hangar-cloud/hangar-skills",
 	"license": "MIT",
@@ -29,7 +29,7 @@
 	"interface": {
 		"displayName": "Hangar",
 		"shortDescription": "Deploy, observe and fix apps on Hangar.",
-		"longDescription": "Hangar's hosted MCP server and agent skills for deploying, configuring, observing and fixing apps, databases and CI runners on Hangar from Codex. Deploy from a repository, fix a failed deploy, find why a running service misbehaves, change variables, domains, databases and volumes, and find why a CI job failed.",
+		"longDescription": "Hangar's hosted MCP server and agent skills for deploying, configuring, observing and fixing apps, databases, CI runners and AI sandboxes on Hangar from Codex. Deploy from a repository, fix a failed deploy, find why a running service misbehaves, change variables, domains, databases and volumes, find why a CI job failed, and run an AI agent's commands in a sandbox.",
 		"developerName": "Hangar",
 		"category": "Developer Tools",
 		"capabilities": [
