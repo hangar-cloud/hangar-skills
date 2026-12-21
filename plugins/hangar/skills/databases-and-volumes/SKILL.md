@@ -1,6 +1,6 @@
 ---
 name: databases-and-volumes
-description: Add a managed Postgres to a Hangar environment and connect a service to it, or attach a volume to a service and take snapshots. Use for databases, credentials and persistent disks.
+description: "Add a managed Postgres to a Hangar environment and connect a service to it, or attach a volume to a service and take snapshots. Use for databases, credentials and persistent disks."
 ---
 
 # Add a database or a disk

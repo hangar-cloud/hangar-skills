@@ -1,6 +1,6 @@
 ---
 name: failed-deploy
-description: Find why a Hangar build or rollout failed, fix it and deploy again, or roll back to a release that worked. Use when a deploy is failed, stuck, or production must come back.
+description: "Find why a Hangar build or rollout failed, fix it and deploy again, or roll back to a release that worked. Use when a deploy is failed, stuck, or production must come back."
 ---
 
 # Fix a deploy that failed

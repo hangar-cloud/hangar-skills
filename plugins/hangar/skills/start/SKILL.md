@@ -1,6 +1,6 @@
 ---
 name: start
-description: Start working with Hangar from this repository: what the connected token can do, how Hangar is laid out, and which service this repository deploys to. Use first in a session that touches Hangar, or when unsure where to begin.
+description: "Start working with Hangar from this repository: what the connected token can do, how Hangar is laid out, and which service this repository deploys to. Use first in a session that touches Hangar, or when unsure where to begin."
 ---
 
 # Start here
