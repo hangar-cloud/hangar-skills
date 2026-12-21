@@ -9,7 +9,7 @@ description: "Find why a Hangar build or rollout failed, fix it and deploy again
 2. `getDeployLogs` gives the last `lines` (up to 5,000) of its build and pre-deploy command. The error is usually near the end.
 3. Fix the cause in the code and push, or change what Hangar runs: `updateService` for `commands`, `ports` and `health`; `setServiceEnvVars` for a missing variable.
 4. Deploy again with `createDeploy`: `latest: true` for the head of the branch, `commit` for a given sha, or `redeploy: true` for the running release with the values as they are now (no build). `cancelDeploy` stops one still in progress.
-5. When production must come back first, `listReleases` says which earlier releases can be rolled back to, and `rollbackService` with `toRelease` goes back to one, with its image, values and configuration.
+5. When production must come back first, `listReleases` says which earlier releases can be rolled back to, and `rollbackService` with `toRelease` goes back to one, with its image, its values and the rest of its setup.
 
 A service that deploys but crashes once it runs is in the `runtime-issues` skill.
 
