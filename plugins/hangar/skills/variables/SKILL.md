@@ -1,12 +1,12 @@
 ---
 name: variables
-description: "Set or change a Hangar service's or environment's variables and secrets, shared groups and references, and know when they reach what runs. Use for environment variables, secrets and configuration."
+description: "Set or change the values a Hangar service runs with, plain or hidden, in shared groups or as references, and know when they reach what runs. Use for a service's or an environment's variables."
 ---
 
-# Change variables and secrets
+# Change the values a service runs with
 
 - A service gets its environment's groups first, then its environment's variables, then its own; the later one wins.
-- `setServiceEnvVars` sets a service's, `setEnvVars` an environment's. `values` maps each name to `{ value, kind }`, `kind` being `plain` or `secret`; a secret's value is never shown back, only that it is set. `purpose` is `env` (the default), `file` or `build_arg`.
+- `setServiceEnvVars` sets a service's, `setEnvVars` an environment's. `values` maps each name to `{ value, kind }`, `kind` being `plain` or `secret`; a hidden value is never shown back, only that it is set. `purpose` says where a value goes: by default into the running process, or `file` and `build_arg` for a file and a build argument.
 - With `apply` (the default), saving deploys again each service whose values changed, and the services that refer to them; `apply: false` saves for the next deploy.
 - References: a value can be a dollar sign followed by a name in double braces. `{{api.NAME}}` after the dollar sign is the value `NAME` of the service `api` in the same environment, `{{db.DATABASE_URL}}` the address of the database `db`, `{{db.reports.DATABASE_URL}}` the address of its extra login `reports`. They are resolved when a release is made.
 - Shared groups: `createEnvGroup` in a project, `setGroupVars` for its values, `attachEnvGroup` to an environment.

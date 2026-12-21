@@ -1,6 +1,6 @@
 {
 	"name": "hangar",
-	"version": "0.2.4",
+	"version": "0.2.5",
 	"displayName": "Hangar",
 	"icon": "./assets/logo.svg",
 	"homepage": "https://tryhangar.io/agents",

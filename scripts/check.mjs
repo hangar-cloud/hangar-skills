@@ -99,6 +99,8 @@ const refused = [
 	[/\b(npm|npx|pnpm|yarn|pip|brew|curl|wget)\b|```(sh|bash|text)|"sh", "-c"/, "a shell or package manager command"],
 	[/\binstall (it|hangar|the plugin)\b|\/plugin install/i, "an install step"],
 	[/&#\d+;|window\.(top|parent|location)/, "a character code or address"],
+	// v0.2.4 was refused for the variables skill alone, the one that said these.
+	[/\bsecrets\b|environment variables|\bconfiguration\b|`env`|\.env\b/i, "a word read as a settings or credentials file"],
 ];
 const texts = [`${PLUGIN}/README.md`, ...readdirSync(skills).map((name) => join(skills, name, "SKILL.md"))];
 for (const path of texts.filter((p) => existsSync(p))) {
