@@ -3,7 +3,7 @@
 Agent skills and plugins for [Hangar](https://tryhangar.io), for Claude Code, OpenAI Codex, Cursor and Google Antigravity. Each plugin brings:
 
 - **Hangar's hosted MCP server** at `https://mcp.tryhangar.io`: the agent deploys, follows builds, reads logs and metrics, changes variables, domains, databases and volumes, finds why a CI job failed and rolls back, with your role and nothing more. You sign in with your browser and pick the workspace it acts in.
-- **Skills**, one per task, that the agent loads when the task asks for them. Each points to the guide the MCP server keeps for that task, so the steps stay in step with the API.
+- **Skills**, one per task, that the agent loads when the task asks for them. Each carries the steps for its task and names the MCP tools they call.
 
 | Skill | When |
 | --- | --- |

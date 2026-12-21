@@ -8,7 +8,7 @@ Plugins públicos do Hangar para agentes de código (Claude Code, Codex, Cursor,
 ## Regras específicas deste repositório
 
 - **Público:** nada de endereço interno, segredo, nome de pessoa ou regra comercial. Textos em inglês.
-- **As skills não têm texto próprio de tarefa:** cada uma diz quando entra e manda ler o guia do MCP de mesmo nome (`apps/api/src/http/guides.ts` no `hangar-product`). Guia novo ou renomeado no MCP = skill nova ou renomeada aqui.
+- **Cada skill traz os passos da sua tarefa:** o texto vem do guia de mesmo nome do MCP (`apps/api/src/http/guides.ts` no `hangar-product`), copiado para dentro do `SKILL.md`. A skill nunca manda o agente buscar instruções no servidor (`guide`, `hangar://guides/…`): o diretório da Anthropic recusa plugin que busca instruções num servidor (v0.2.2 foi recusada por isso). Guia novo, renomeado ou alterado no MCP = skill nova, renomeada ou alterada aqui, com versão nova.
 - **Um plugin, vários manifestos:** mudou o plugin, suba `version` em todos os manifestos de `plugins/hangar/` juntos (o check confere); quem instalou só recebe a mudança com versão nova. O endereço do MCP é o mesmo em `.mcp.json`, `.cursor-plugin/mcp.json`, `.grok-plugin/mcp.json` e `mcp_config.json`.
 
 ## Validação local antes do push
